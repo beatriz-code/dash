@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G30 — Dashboard de Boas-Vindas &amp; Jornada de Onboarding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            g30: {
+              dark: '#090D16',
+              card: '#111827',
+              surface: '#161F33',
+              border: '#1F2937',
+              gold: '#F59E0B',
+              goldLight: '#FBBF24',
+              accent: '#38BDF8',
+              emerald: '#10B981',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Ajustes sutis para barra de rolagem e transições suaves */
+    body {
+      background-color: #090D16;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(22, 31, 51, 0.92) 0%, rgba(17, 24, 39, 0.96) 100%);
+      backdrop-filter: blur(12px);
+    }
+    .gold-glow {
+      box-shadow: 0 0 35px -10px rgba(245, 158, 11, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-g30-dark text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Barra superior fixa -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-g30-dark/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <!-- Logotipo G30 em PNG com fallback visual em caso de imagem local ausente -->
+        <div class="flex h-12 items-center justify-center rounded-xl border border-[#FF5A00]/50 bg-[#0F172A] px-3 shadow-md shadow-[#FF5A00]/20" aria-label="Logo G30">
+          <img
+            src="./g30_logo_2.png"
+            alt="G30 Logo - Laranja Vivo"
+            class="h-9 w-auto object-contain"
+            style="filter: saturate(1.85) brightness(1.08) drop-shadow(0 0 8px rgba(255, 90, 0, 0.55));"
+            onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden text-xl font-extrabold tracking-tight text-[#FF5A00]">G30</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-bold tracking-tight text-white sm:text-base">Portal do Cliente Exclusivo</span>
+            <span id="header-step-badge" class="rounded-full border border-[#FF5A00]/40 bg-[#FF5A00]/15 px-2.5 py-0.5 text-xs font-semibold text-[#FF7A2F]">
+              Passo 1 de 4
+            </span>
+          </div>
+          <p class="text-xs font-medium text-[#FF7A2F]">Aceleração Automotiva &amp; Inteligência</p>
+          <p class="text-[11px] text-slate-400">BOAS VINDAS - UNIÃO AUTO • O dia em que o mercado de seminovos se une. De loja pra Loja.</p>
+        </div>
+      </div>
+
+      <!-- Indicador rápido do Grupo União Auto -->
+      <div class="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs text-emerald-200">
+        <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400"></span>
+        <span class="font-medium">Certifique-se de estar no grupo <strong>UNIÃO AUTO</strong> no WhatsApp.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <!-- Hero / Cabeçalho de Boas-Vindas e Jornada -->
+    <section class="glass-panel gold-glow rounded-2xl border border-amber-500/25 p-5 sm:p-7">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-3 lg:col-span-7">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">
+            <span>Jornada de Onboarding</span>
+            <span>•</span>
+            <span id="hero-step-label">Etapa Atual: 1 de 4</span>
+          </div>
+          <h1 id="hero-title" class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            Passo 1 — Academia G30 Educação
+          </h1>
+          <p class="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            A união que o mercado precisava! Comece sua jornada estruturada no G30 com autonomia de gestão, treinamentos práticos para sua equipe e conexão com <strong class="text-amber-300">+20 mil lojistas conectados</strong> em todo o Brasil.
+          </p>
+        </div>
+
+        <!-- Card de Progresso Total -->
+        <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-5">
+          <div class="flex items-center justify-between text-sm">
+            <span class="font-semibold text-slate-200">Progresso Total</span>
+            <span id="progress-counter" class="font-bold text-amber-400">0 de 4 concluídos</span>
+          </div>
+          <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <p id="progress-hint" class="mt-2.5 text-xs text-slate-400">
+            Etapa Atual: 1 de 4 — Passo 1 — União.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Etapas da Jornada de Onboarding (Interativas) -->
+      <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <!-- Etapa 1 -->
+        <div id="step-card-1" class="group relative flex flex-col justify-between rounded-2xl border border-amber-400/60 bg-slate-900/90 p-4 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="step-num-1" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-sm font-extrabold text-slate-950">
+                1
+              </span>
+              <span id="step-status-1" class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                Etapa Atual • Passo 1 de 4
+              </span>
+            </div>
+            <h2 class="mt-3 text-base font-bold text-white">União</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+              Conexão estratégica de loja pra loja e acesso ao ecossistema exclusivo dos donos.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button
+              type="button"
+              onclick="switchTab('passo-1')"
+              class="w-full rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25"
+            >
+              Abrir aba Passo 1 Dia da União
+            </button>
+            <button
+              type="button"
+              onclick="toggleStep(1)"
+              id="step-btn-1"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-slate-800"
+            >
+              <span id="step-btn-text-1">Marcar como concluída</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div id="step-card-2" class="group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="step-num-2" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-sm font-bold text-amber-400 ring-1 ring-slate-700">
+                2
+              </span>
+              <span id="step-status-2" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">
+                Passo 2 de 4
+              </span>
+            </div>
+            <h2 class="mt-3 text-base font-bold text-white">Academia G30</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+              Formação completa com Universidade G30 com certificado, Consignação Pro e trilhas práticas.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button
+              type="button"
+              onclick="switchTab('passo-2')"
+              class="w-full rounded-xl border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-sky-200 transition hover:bg-sky-500/20"
+            >
+              Abrir aba Passo 2
+            </button>
+            <button
+              type="button"
+              onclick="toggleStep(2)"
+              id="step-btn-2"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-slate-800"
+            >
+              <span id="step-btn-text-2">Marcar como concluída</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div id="step-card-3" class="group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="step-num-3" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-sm font-bold text-amber-400 ring-1 ring-slate-700">
+                3
+              </span>
+              <span id="step-status-3" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">
+                Passo 3 de 4
+              </span>
+            </div>
+            <h2 class="mt-3 text-base font-bold text-white">G30 IA</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+              Inteligência aplicada ao dia a dia da revenda para acelerar atendimento, pré-vendas e gestão.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button
+              type="button"
+              onclick="switchTab('passo-3')"
+              class="w-full rounded-xl border border-purple-400/30 bg-purple-500/10 px-3 py-1.5 text-xs font-bold text-purple-200 transition hover:bg-purple-500/20"
+            >
+              Abrir aba Passo 3
+            </button>
+            <button
+              type="button"
+              onclick="toggleStep(3)"
+              id="step-btn-3"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-slate-800"
+            >
+              <span id="step-btn-text-3">Marcar como concluída</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Etapa 4 -->
+        <div id="step-card-4" class="group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="step-num-4" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-sm font-bold text-amber-400 ring-1 ring-slate-700">
+                4
+              </span>
+              <span id="step-status-4" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">
+                Passo 4 de 4
+              </span>
+            </div>
+            <h2 class="mt-3 text-base font-bold text-white">Ritual TV</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+              Cultura de alta performance, rituais de acompanhamento e consistência operacional na loja.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-col gap-2">
+            <button
+              type="button"
+              onclick="switchTab('passo-4')"
+              class="w-full rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/20"
+            >
+              Abrir aba Passo 4
+            </button>
+            <button
+              type="button"
+              onclick="toggleStep(4)"
+              id="step-btn-4"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-slate-800"
+            >
+              <span id="step-btn-text-4">Marcar como concluída</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação por Abas -->
+    <nav id="tabs-nav" aria-label="Abas da jornada" class="glass-panel rounded-2xl border border-slate-800 p-2">
+      <div class="flex flex-wrap gap-2" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-passo-1"
+          aria-selected="true"
+          onclick="switchTab('passo-1')"
+          class="tab-btn flex-1 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow transition sm:flex-initial sm:text-sm"
+        >
+          Passo 1
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-passo-2"
+          aria-selected="false"
+          onclick="switchTab('passo-2')"
+          class="tab-btn flex-1 rounded-xl border border-transparent px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-white sm:flex-initial sm:text-sm"
+        >
+          Passo 2
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-passo-3"
+          aria-selected="false"
+          onclick="switchTab('passo-3')"
+          class="tab-btn flex-1 rounded-xl border border-transparent px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-white sm:flex-initial sm:text-sm"
+        >
+          Passo 3
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-passo-4"
+          aria-selected="false"
+          onclick="switchTab('passo-4')"
+          class="tab-btn flex-1 rounded-xl border border-transparent px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-white sm:flex-initial sm:text-sm"
+        >
+          Passo 4
+        </button>
+      </div>
+    </nav>
+
+    <!-- ABA PASSO 1 -->
+    <div id="tab-panel-passo-1" role="tabpanel" class="tab-panel space-y-8">
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Grupo Exclusivo União Auto -->
+        <div class="glass-panel rounded-2xl border border-slate-800 p-5 sm:p-6 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-semibold text-sky-300">
+              Passo 1 • Dia da União • Governança e Controle
+            </span>
+            <span class="text-xs font-medium text-amber-400">Exclusivo Proprietários e Diretores</span>
+          </div>
+
+          <h2 class="mt-4 text-xl font-extrabold text-white sm:text-2xl">
+            Grupo Exclusivo: União Auto
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Espaço exclusivo para proprietários e diretores garantirem total controle da gestão e treinamentos.
+          </p>
+
+          <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
+            <h3 class="text-sm font-bold text-amber-300">
+              Por que o grupo é restrito aos Donos?
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              No grupo UNIÃO AUTO inserimos apenas donos de lojas para que você mantenha a autonomia de decisões, direcione o planejamento estratégico e controle a distribuição dos treinamentos para os seus funcionários na velocidade ideal da sua loja.
+            </p>
+          </div>
+        </div>
+
+        <!-- Avisos Importantes sobre os Treinamentos Ao Vivo -->
+        <div class="flex flex-col justify-between rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-950 p-5 sm:p-6 lg:col-span-5">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-lg bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300">
+              <span>📲 Avisos Importantes sobre os Treinamentos Ao Vivo</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">
+              Links das aulas ao vivo
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Os links para participação em todos os treinamentos e mentorias ao vivo são disponibilizados diretamente no grupo exclusivo <strong class="text-white">União Auto</strong> no WhatsApp.
+            </p>
+          </div>
+
+          <div class="mt-6 space-y-3 border-t border-slate-800/90 pt-4">
+            <div class="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+              <span class="font-semibold">Certifique-se de estar no grupo UNIÃO AUTO no WhatsApp.</span>
+              <span class="rounded bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">Ativo</span>
+            </div>
+            <button
+              type="button"
+              onclick="showToast('Lembrete: acesse seu WhatsApp e confira o grupo exclusivo UNIÃO AUTO para receber os links das aulas ao vivo.')"
+              class="w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400 active:scale-[0.99]"
+            >
+              Verificar Lembrete do Grupo União Auto
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grade de Treinamentos Exclusivos (Boas vindas • Trilha Completa) -->
+      <section class="space-y-5">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Boas vindas • Trilha Completa</span>
+            <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
+              Grade de Treinamentos Exclusivos
+            </h2>
+          </div>
+          <p class="text-xs text-slate-400 sm:text-sm">
+            Conteúdos estratégicos para donos, equipes, consignação e posicionamento digital.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <!-- Card 1: CONSIGNAÇÃO PRO -->
+          <article class="glass-panel flex flex-col justify-between rounded-2xl border border-slate-800 p-5 sm:p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-amber-300">
+                  CONSIGNAÇÃO PRO
+                </span>
+                <span class="text-xs font-medium text-slate-400">Operação &amp; Margem</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Domínio em Consignação</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Termos e contratos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Scripts de atendimento na loja</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Estratégia de pré-vendas e resgate para consignação</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Plano de remuneração completo</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              Estrutura pronta para aplicar na operação da loja.
+            </div>
+          </article>
+
+          <!-- Card 2: FORMAÇÃO & PERFORMANCE -->
+          <article class="glass-panel flex flex-col justify-between rounded-2xl border border-slate-800 p-5 sm:p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-sky-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-sky-300">
+                  FORMAÇÃO &amp; PERFORMANCE
+                </span>
+                <span class="text-xs font-medium text-slate-400">Vendas &amp; Suporte</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Máquina de Vendas e Especialistas</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Fábrica de pré-vendas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Vendedor turbo</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Plantões com Especialistas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Universidade G30 com certificado</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              Certificação oficial e acompanhamento com especialistas.
+            </div>
+          </article>
+
+          <!-- Card 3: 6 ENCONTROS ESTRATÉGICOS PARA DONOS -->
+          <article class="glass-panel flex flex-col justify-between rounded-2xl border border-amber-500/25 p-5 sm:p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-amber-300">
+                  6 ENCONTROS ESTRATÉGICOS PARA DONOS
+                </span>
+              </div>
+              <div class="mt-4 space-y-2 rounded-xl border border-slate-800 bg-slate-900/75 p-3.5 text-sm">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+                  <span class="font-bold text-amber-400">10/12</span>
+                  <span class="text-right font-medium text-white">Ação de vendas</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <span class="font-bold text-amber-400">11/01</span>
+                  <span class="text-right font-medium text-white">Reforma tributária</span>
+                </div>
+              </div>
+              <p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Outros temas que serão tratados:
+              </p>
+              <ul class="mt-2.5 space-y-2 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Consignação 2027;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Gestão empresarial;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Estoque e precificação;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Recrutamento e seleção.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              Decisão, visão de futuro e controle de caixa.
+            </div>
+          </article>
+
+          <!-- Card 4: 6 TREINAMENTOS EXCLUSIVOS PARA EQUIPES -->
+          <article class="glass-panel flex flex-col justify-between rounded-2xl border border-slate-800 p-5 sm:p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-emerald-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-emerald-300">
+                  6 TREINAMENTOS EXCLUSIVOS PARA EQUIPES
+                </span>
+              </div>
+              <div class="mt-4 space-y-2 rounded-xl border border-slate-800 bg-slate-900/75 p-3.5 text-sm">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+                  <span class="font-bold text-emerald-400">15/12</span>
+                  <span class="text-right font-medium text-white">Como tirar o pix do lixo</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <span class="font-bold text-emerald-400">21/01</span>
+                  <span class="text-right font-medium text-white">Ações de marketing para 2027</span>
+                </div>
+              </div>
+              <p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Outros temas que serão tratados:
+              </p>
+              <ul class="mt-2.5 space-y-2 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Scripts de pré-atendimento;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Organize o administrativo da sua empresa;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Tudo sobre eletrificados;</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Shadow: o social media do futuro.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              Execução diária alinhada ao ritmo da loja.
+            </div>
+          </article>
+
+          <!-- Card 5: PLANO DE AÇÃO 2027 -->
+          <article class="glass-panel flex flex-col justify-between rounded-2xl border border-slate-800 p-5 sm:p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-purple-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-purple-300">
+                  PLANO DE AÇÃO 2027
+                </span>
+                <span class="text-xs font-medium text-slate-400">Grupo Exclusivo</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Plano de ação 2027</h3>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-purple-300">
+                Grupo exclusivo
+              </p>
+              <div class="mt-4 rounded-xl border border-purple-500/25 bg-purple-500/10 p-4 text-sm leading-relaxed text-slate-200">
+                Análise das campanhas e posicionamento digital da sua loja com <strong class="text-white">Kaoan Santos</strong>
+              </div>
+            </div>
+            <div class="mt-6 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              Direcionamento estratégico para campanhas e presença digital.
+            </div>
+          </article>
+
+          <!-- Card 6: VITRINE & CONEXÃO NACIONAL -->
+          <article class="glass-panel flex flex-col justify-between rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/25 p-5 sm:p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-amber-300">
+                  VITRINE &amp; CONEXÃO NACIONAL
+                </span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">Força do Mercado de Seminovos</h3>
+
+              <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                  <p class="text-xl font-extrabold text-amber-400">6 Anúncios</p>
+                  <p class="mt-1 text-xs leading-snug text-slate-300">
+                    na maior vitrine de veículos do Brasil
+                  </p>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                  <p class="text-xl font-extrabold text-emerald-400">+20 mil</p>
+                  <p class="mt-1 text-xs leading-snug text-slate-300">
+                    lojistas conectados em todo o Brasil
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 text-xs leading-relaxed text-slate-300">
+                <p class="font-semibold text-white">O dia em que o mercado de seminovos se une. De loja pra Loja.</p>
+                <p class="mt-1 font-medium text-amber-300">A união que o mercado precisava!</p>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-slate-800 pt-3 text-xs font-semibold text-emerald-300">
+              Certifique-se de estar no grupo UNIÃO AUTO no WhatsApp.
+            </div>
+          </article>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+          <button
+            type="button"
+            onclick="toggleStep(1)"
+            class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25"
+          >
+            Marcar Passo 1 como concluído
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('passo-2')"
+            class="rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400 sm:text-sm"
+          >
+            Seguir para o Passo 2 — Academia G30 →
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABA PASSO 2 -->
+    <div id="tab-panel-passo-2" role="tabpanel" class="tab-panel hidden space-y-6">
+      <section id="mapeamento-equipe" class="glass-panel rounded-2xl border border-sky-500/30 p-5 sm:p-7">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-semibold text-sky-300">
+                Academia G30
+              </span>
+              <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">
+                Passo 2 de 4 — Mapeamento da Equipe
+              </span>
+            </div>
+
+            <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+              Academia G30 - Acesso da Equipe
+            </h2>
+            <p class="text-sm leading-relaxed text-slate-300">
+              A Academia G30 é a nossa plataforma de cursos e aulas gravadas. Monte a lista da sua equipe abaixo para enviar ao seu time de navegadores.
+            </p>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+              <h3 class="text-sm font-bold text-amber-300">
+                Como funciona a liberação de acesso?
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                Após os e-mails serem enviados e cadastrados pelos navegadores, será enviado nestes próprios e-mails um link exclusivo para cada funcionário cadastrar a sua senha e ter acesso à plataforma.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Exemplo:
+              </p>
+              <ul class="mt-2 space-y-1.5 font-mono text-xs text-slate-300 sm:text-sm">
+                <li>1. Carlos Silva - carlos@sualoja.com.br - Vendedor</li>
+                <li>2. Maria Souza - maria@sualoja.com.br - Pré-Vendas</li>
+                <li>3. Roberto Alves - roberto@sualoja.com.br - Gerente de Vendas</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm">
+              <p class="font-bold text-emerald-300">Envie para o contato oficial de Suporte:</p>
+              <p class="mt-1 text-base font-extrabold text-white">+55 (19) 3167-1538</p>
+              <p class="mt-1 text-xs text-emerald-100/90">
+                Salve esse contato na sua agenda e envie sua mensagem por lá.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-relaxed text-amber-100">
+              <p class="font-bold text-amber-300">Planejamento de Treinamento na Academia G30</p>
+              <p class="mt-1.5 text-slate-200">
+                Dentro da academia G30 o planejamento de treinamento está disponível, clicando no dia o lojista tem acesso à descrição do evento e link de acesso e também consegue adicionar na sua agenda o evento.
+              </p>
+            </div>
+          </div>
+
+          <!-- Montador Interativo da Lista da Equipe -->
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/85 p-4 sm:p-5 lg:col-span-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-white">
+                  Organize a lista da sua equipe (Nome Completo, E-mail e Cargo)
+                </h3>
+                <button
+                  type="button"
+                  onclick="loadExampleTeam()"
+                  class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-amber-300 transition hover:border-amber-400/50"
+                >
+                  Preencher exemplo
+                </button>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <input
+                  id="team-name"
+                  type="text"
+                  placeholder="Nome Completo"
+                  class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none sm:text-sm"
+                />
+                <input
+                  id="team-email"
+                  type="email"
+                  placeholder="E-mail"
+                  class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none sm:text-sm"
+                />
+                <input
+                  id="team-role"
+                  type="text"
+                  placeholder="Cargo"
+                  class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none sm:text-sm"
+                />
+              </div>
+
+              <button
+                type="button"
+                onclick="addTeamMember()"
+                class="mt-3 w-full rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400 sm:text-sm"
+              >
+                + Adicionar membro à lista
+              </button>
+
+              <div class="mt-4">
+                <label for="team-list-output" class="block text-xs font-semibold text-slate-300">
+                  Lista formatada da equipe
+                </label>
+                <textarea
+                  id="team-list-output"
+                  rows="6"
+                  placeholder="1. Carlos Silva - carlos@sualoja.com.br - Vendedor&#10;2. Maria Souza - maria@sualoja.com.br - Pré-Vendas&#10;3. Roberto Alves - roberto@sualoja.com.br - Gerente de Vendas"
+                  class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-200 placeholder-slate-500 focus:border-amber-400 focus:outline-none sm:text-sm"
+                ></textarea>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyTeamList()"
+                  class="flex-1 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:text-sm"
+                >
+                  Copiar lista
+                </button>
+                <button
+                  type="button"
+                  onclick="clearTeamList()"
+                  class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-700 hover:text-white sm:text-sm"
+                >
+                  Limpar
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+              <button
+                type="button"
+                onclick="toggleStep(2)"
+                class="rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25"
+              >
+                Marcar Passo 2 como concluído
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('passo-3')"
+                class="rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400 sm:text-sm"
+              >
+                Seguir para o Passo 3 — G30 IA →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABA PASSO 3 -->
+    <div id="tab-panel-passo-3" role="tabpanel" class="tab-panel hidden space-y-6">
+      <section class="glass-panel rounded-2xl border border-purple-500/30 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full border border-purple-400/30 bg-purple-400/10 px-3 py-1 text-xs font-semibold text-purple-300">
+            Passo 3 de 4
+          </span>
+          <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">
+            G30 IA
+          </span>
+        </div>
+
+        <h2 class="mt-4 text-xl font-extrabold text-white sm:text-2xl">
+          Passo 3 — G30 IA
+        </h2>
+
+        <div class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-relaxed text-amber-100">
+          <strong class="text-amber-300">Atenção aos Acessos:</strong> Os módulos e ferramentas listados abaixo serão liberados de acordo com o plano e a contratação realizada pela sua loja.
+        </div>
+
+        <!-- Ação requerida + Botão / Link Oficial -->
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/85 p-5 lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Ação requerida</span>
+            <h3 class="text-lg font-extrabold text-white">
+              Realize o cadastro na plataforma G30 IA
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-300">
+              Clique no botão ao lado para abrir a página oficial de cadastro. Preencha seus dados corporativos e siga as instruções para liberação.
+            </p>
+            <p class="pt-1 font-mono text-xs text-purple-300 break-all">
+              https://app.g30.ai/login?cadastro=ok
+            </p>
+          </div>
+
+          <div class="flex flex-col items-stretch justify-center gap-3 rounded-2xl border border-purple-500/30 bg-purple-500/10 p-5 lg:col-span-5">
+            <a
+              href="https://app.g30.ai/login?cadastro=ok"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex w-full items-center justify-center rounded-xl bg-amber-500 px-5 py-3.5 text-center text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-amber-400 active:scale-[0.99]"
+            >
+              Abrir Cadastro G30 IA
+            </a>
+            <p class="text-center text-xs text-slate-300">
+              Contato oficial de suporte: <strong class="text-white">+55 (19) 3167-1538</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Instruções para liberação do seu acesso + Aplicativos -->
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 lg:col-span-7">
+            <h3 class="text-sm font-bold text-amber-300 sm:text-base">
+              Instruções para liberação do seu acesso:
+            </h3>
+            <ol class="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-300">
+              <li>
+                <strong class="text-white">1.</strong> Acesse e preencha seu cadastro pelo link da plataforma (<span class="font-mono text-xs text-purple-300">app.g30.ai</span>). Ou baixe nosso aplicativo no seu celular Android ou iOS.
+              </li>
+              <li>
+                <strong class="text-white">2.</strong> Assim que encerrar o cadastro, avise no número oficial acima para que possamos liberar seus módulos contratados imediatamente.
+              </li>
+              <li>
+                <strong class="text-white">3.</strong> Em seguida, retorne a este dashboard e clique abaixo para seguir com os próximos passos.
+              </li>
+            </ol>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 lg:col-span-5">
+            <div>
+              <h3 class="text-sm font-bold text-white sm:text-base">
+                Baixe nosso aplicativo através desse link:
+              </h3>
+              <div class="mt-3 space-y-3">
+                <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+                  <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Android:</p>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=ai.g30.mobile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 block break-all font-mono text-xs text-sky-300 underline hover:text-sky-200"
+                  >
+                    https://play.google.com/store/apps/details?id=ai.g30.mobile
+                  </a>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+                  <p class="text-xs font-bold uppercase tracking-wider text-purple-300">iOS:</p>
+                  <a
+                    href="https://apps.apple.com/br/app/g30-ai/id6833278425"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 block break-all font-mono text-xs text-sky-300 underline hover:text-sky-200"
+                  >
+                    https://apps.apple.com/br/app/g30-ai/id6833278425
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conheça os Módulos do Ecossistema G30 IA -->
+        <div class="mt-8 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Ecossistema Inteligente</span>
+            <h3 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">
+              Conheça os Módulos do Ecossistema G30 IA
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <!-- DASHBOARD DA LOJA - CRM & ESTOQUE -->
+            <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
+              <span class="rounded-lg bg-sky-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-sky-300">
+                DASHBOARD DA LOJA - CRM &amp; ESTOQUE
+              </span>
+              <p class="mt-3 text-xs font-semibold text-amber-300">
+                Subtítulo: Visualização geral do desempenho da sua loja.
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Centraliza as métricas vitais do seu negócio. O Dashboard é integrado nativamente com os sistemas de CRM Autoconf ou Boom Sistemas.
+              </p>
+              <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs leading-relaxed text-slate-300">
+                <p class="font-bold text-white">Não utiliza CRM Autoconf ou Boom Sistemas?</p>
+                <p class="mt-1 text-slate-300">
+                  Sua loja consegue cadastrar e visualizar o estoque completo por planilha ou de forma manual:
+                </p>
+                <ol class="mt-2 space-y-1.5">
+                  <li>
+                    <strong class="text-sky-300">1.</strong> Acesse a aba Operacional no menu lateral e clique em Visualizar estoque.
+                  </li>
+                  <li>
+                    <strong class="text-sky-300">2.</strong> Clique em Upload (para subir planilha) ou em + Adicionar (para cadastro manual). A plataforma dará todo o direcionamento dos próximos passos!
+                  </li>
+                </ol>
+              </div>
+            </article>
+
+            <!-- LEADWAY - ANÚNCIOS E MÉTRICAS -->
+            <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
+              <span class="rounded-lg bg-amber-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-amber-300">
+                LEADWAY - ANÚNCIOS E MÉTRICAS
+              </span>
+              <p class="mt-3 text-xs font-semibold text-amber-300">
+                Subtítulo: Criação e Gestão Inteligente de Anúncios com IA
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                A solução completa para criação rápida de campanhas automotivas e gestão centralizada do tráfego pago da sua loja.
+              </p>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Criar anúncios automotivos com IA em poucos minutos</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Gerar imagens automaticamente para suas campanhas</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Gerenciar e controlar campanhas ativas em um único local</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Monitorar investimento, custo por lead (CPL), impressões e alcance</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                  <span>Fluxo guiado para criação de anúncios, reduzindo tempo e acelerando a produção</span>
+                </li>
+              </ul>
+              <div class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-100">
+                <p class="font-bold text-amber-300">Conexão Obrigatória com o Meta Business</p>
+                <p class="mt-1">
+                  Para utilizar o Leadway, é necessário conectar a sua conta do Meta Business no menu lateral esquerdo da plataforma. Atenção: Certifique-se de selecionar e conectar a conta correta da sua loja!
+                </p>
+              </div>
+            </article>
+
+            <!-- GIDEÃO - COPILOTO E PROMPTS -->
+            <article class="rounded-2xl border border-purple-500/30 bg-slate-900/85 p-5">
+              <span class="rounded-lg bg-purple-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-purple-300">
+                GIDEÃO - COPILOTO E PROMPTS
+              </span>
+              <p class="mt-3 text-xs font-semibold text-amber-300">
+                Subtítulo: Inteligência Artificial Exclusiva Nossa do Setor Automotivo
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Use o Gideão como o seu copiloto de <strong class="text-white">compras, marketing e comercial</strong>. Peça análises, roteiros de abordagem e criação de anúncios personalizados.
+              </p>
+              <div class="mt-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3 text-xs leading-relaxed text-slate-300">
+                <p class="font-bold text-white">Integração Auto Avaliar &amp; Geração de Conteúdo</p>
+                <p class="mt-1">
+                  Você pode solicitar ao Gideão análises detalhadas, roteiros de abordagem e criação de anúncios diretamente dentro da plataforma <strong class="text-white">Auto Avaliar</strong>.
+                </p>
+              </div>
+              <div class="mt-3 rounded-xl border border-slate-800 bg-slate-950/75 p-3 text-xs leading-relaxed text-slate-300">
+                <p class="font-bold text-purple-300">Dashboard de Prompts para Vendas</p>
+                <p class="mt-1">
+                  Acesse 90 perguntas prontas para fazer ao Gideão e extrair o máximo de resultados:
+                  <a
+                    href="https://raissa-ux.github.io/perguntasaogideao/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 block break-all font-mono text-sky-300 underline hover:text-sky-200"
+                  >
+                    https://raissa-ux.github.io/perguntasaogideao/
+                  </a>
+                </p>
+              </div>
+              <div class="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs leading-relaxed text-emerald-100">
+                <p class="font-bold text-emerald-300">Contato Oficial do GIDEÃO no WhatsApp</p>
+                <p class="mt-1 font-semibold text-white">
+                  📲 G30 Inteligência Automotiva: +55 83 3142-7929 - número do Gideão, somente para donos!
+                </p>
+                <p class="mt-1 text-emerald-200/90">
+                  Salve esse contato na sua agenda e envie sua mensagem por lá.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SAIBA MAIS: Ferramentas Exclusivas CarVoice e CarChat -->
+        <div class="mt-8 space-y-5 border-t border-slate-800 pt-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">SAIBA MAIS</span>
+            <h3 class="mt-1 text-lg font-extrabold text-white sm:text-xl">
+              Adquira nossas ferramentas exclusivas para acelerar os resultados da sua loja
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <!-- CARVOICE - VOZ & INTELIGÊNCIA -->
+            <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
+              <span class="rounded-lg bg-sky-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-sky-300">
+                CARVOICE - VOZ &amp; INTELIGÊNCIA
+              </span>
+              <p class="mt-3 text-xs font-semibold text-amber-300">
+                Subtítulo: Telefonia Inteligente &amp; Análise de Chamadas com IA
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Solução avançada de telefonia e ligações inteligentes para qualificação, transcrição e auditoria automática do atendimento por voz da sua equipe comercial.
+              </p>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Discador automático para campanhas de ligações</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Transcrição e gravação automática de todas as chamadas</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Resumo gerado por IA sem precisar ouvir toda a ligação</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Score da ligação (probabilidade de fechamento e nível de urgência)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Análise de sentimento e identificação automática de objeções</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Próximos passos sugeridos por IA (WhatsApp, proposta, tarefas)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>Dashboards e relatórios completos de produtividade e performance da equipe</span>
+                </li>
+              </ul>
+              <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs leading-relaxed text-slate-300">
+                <p class="font-bold text-white">Suporte &amp; Aprendizado Integrado</p>
+                <p class="mt-1">
+                  O CarVoice conta com um tutorial próprio apresentando o passo a passo de cada funcionalidade e uma FAQ completa para sanar dúvidas a qualquer momento diretamente na ferramenta.
+                </p>
+              </div>
+            </article>
+
+            <!-- CARCHAT - WHATSAPP & FUNIL -->
+            <article class="rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
+              <span class="rounded-lg bg-emerald-500/15 px-3 py-1 text-xs font-extrabold tracking-wide text-emerald-300">
+                CARCHAT - WHATSAPP &amp; FUNIL
+              </span>
+              <p class="mt-3 text-xs font-semibold text-amber-300">
+                Subtítulo: Gestão Completa de Leads e Atendimento Comercial com IA
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                O CarChat é uma plataforma de gestão de leads com Inteligência Artificial desenvolvida para organizar, automatizar e acompanhar todo o processo de atendimento comercial da loja, desde a chegada do lead até a venda.
+              </p>
+              <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Gestão completa de leads em um único painel</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Central de agendamentos e compromissos com IA</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>IA ativada para auxiliar atendimento e acompanhamento</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Integração com WhatsApp centralizando a equipe comercial</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Visualização em Kanban ou Funil de Vendas</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>Atualização em tempo real dos atendimentos e movimentações</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+            <button
+              type="button"
+              onclick="toggleStep(3)"
+              class="rounded-xl border border-purple-400/40 bg-purple-500/15 px-4 py-2 text-xs font-bold text-purple-200 transition hover:bg-purple-500/25"
+            >
+              Marcar Passo 3 como concluído
+            </button>
+            <button
+              type="button"
+              onclick="switchTab('passo-4')"
+              class="rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400 sm:text-sm"
+            >
+              Seguir para o Passo 4 — Ritual TV →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABA PASSO 4 -->
+    <div id="tab-panel-passo-4" role="tabpanel" class="tab-panel hidden space-y-6">
+      <section class="glass-panel rounded-2xl border border-emerald-500/30 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+            Passo 4 de 4 — Passo de Sucesso
+          </span>
+          <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">
+            Ritual TV
+          </span>
+        </div>
+
+        <h2 class="mt-4 text-xl font-extrabold text-white sm:text-2xl">
+          Ritual de Início &amp; TV na Loja
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">
+          O segredo para a validação do Método G30 é o alinhamento da equipe e execução coletiva.
+        </p>
+
+        <div class="mt-6 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-950 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-lg bg-amber-500/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              Item Indispensável
+            </span>
+            <span class="text-xs font-semibold text-emerald-300">Pontapé Inicial da Loja</span>
+          </div>
+
+          <h3 class="mt-3 text-lg font-extrabold text-white sm:text-xl">
+            Disponibilize uma Televisão (TV) no showroom ou sala de reunião
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Para o método G30 funcionar com máxima eficiência na sua loja, ele precisa ser aplicado conjuntamente pelo Dono e pelos Colaboradores.
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-slate-950">
+                1
+              </span>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">
+                Reúna todo o time: Vendedores, Pré-Vendas e Gerentes em um mesmo horário.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-slate-950">
+                2
+              </span>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">
+                Conecte o treinamento na TV: Coloque as aulas em tela cheia.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-slate-950">
+                3
+              </span>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">
+                Apresente a G30: Explique que este é o novo pilar de aceleração da loja.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-xs font-extrabold text-slate-950">
+                4
+              </span>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">
+                Assistam Juntos: Façam anotações e definam as metas imediatas da semana.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+          <span class="text-xs text-slate-300 sm:text-sm">
+            Concluiu a implantação do <strong>Ritual de Início &amp; TV na Loja</strong>?
+          </span>
+          <button
+            type="button"
+            onclick="toggleStep(4)"
+            class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+          >
+            Alternar conclusão do Passo 4
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Banner Final de Chamada à Ação -->
+    <footer class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 text-center sm:p-6">
+      <div class="mb-3 flex justify-center">
+        <div class="inline-flex items-center justify-center rounded-xl border border-[#FF5A00]/50 bg-[#0F172A] px-3.5 py-1.5 shadow-sm shadow-[#FF5A00]/20">
+          <img
+            src="./g30_logo.png"
+            alt="G30 Logo - Laranja Vivo"
+            class="h-7 w-auto object-contain"
+            style="filter: saturate(1.85) brightness(1.08) drop-shadow(0 0 8px rgba(255, 90, 0, 0.55));"
+            onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden text-base font-extrabold tracking-tight text-[#FF5A00]">G30</span>
+        </div>
+      </div>
+      <p class="text-sm font-bold text-white sm:text-base">
+        Portal do Cliente Exclusivo • Aceleração Automotiva &amp; Inteligência
+      </p>
+      <p class="mt-1 text-xs font-semibold text-[#FF7A2F] sm:text-sm">
+        O dia em que o mercado de seminovos se une. De loja pra Loja. A união que o mercado precisava!
+      </p>
+      <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
+        Certifique-se de estar no grupo <strong class="text-emerald-400">UNIÃO AUTO</strong> no WhatsApp para acompanhar os links das aulas ao vivo e avançar em toda a sua Jornada de Onboarding.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Toast / Caixa de Mensagem (sem alert) -->
+  <div
+    id="toast-box"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 max-w-sm translate-y-4 rounded-xl border border-amber-400/40 bg-slate-900 px-4 py-3 text-xs font-medium text-slate-100 opacity-0 shadow-2xl transition-all duration-300 sm:text-sm"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    // Chave para persistência do progresso no navegador
+    const STORAGE_KEY = 'g30_onboarding_steps_v1';
+
+    // Estado inicial das 4 etapas do onboarding
+    const onboardingSteps = [
+      { id: 1, key: 'passo-1', title: 'União', heroTitle: 'Passo 1 — Dia da União & Trilha Exclusiva', completed: false },
+      { id: 2, key: 'passo-2', title: 'Academia G30', heroTitle: 'Passo 2 — Academia G30 Educação', completed: false },
+      { id: 3, key: 'passo-3', title: 'G30 IA', heroTitle: 'Passo 3 — Ecossistema G30 IA', completed: false },
+      { id: 4, key: 'passo-4', title: 'Ritual TV', heroTitle: 'Passo 4 — Ritual de Início & TV na Loja', completed: false }
+    ];
+
+    let activeTabKey = 'passo-1';
+    let toastTimeout = null;
+
+    /**
+     * Carrega o estado salvo das etapas do localStorage (se disponível).
+     */
+    function loadSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          onboardingSteps.forEach((step) => {
+            const match = parsed.find((item) => item.id === step.id);
+            if (match && typeof match.completed === 'boolean') {
+              step.completed = match.completed;
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('Não foi possível carregar o progresso salvo:', err);
+      }
+    }
+
+    /**
+     * Salva o progresso atual das etapas no localStorage.
+     */
+    function saveProgress() {
+      try {
+        const payload = onboardingSteps.map(({ id, completed }) => ({ id, completed }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        console.warn('Não foi possível salvar o progresso:', err);
+      }
+    }
+
+    /**
+     * Alterna entre as abas: Passo 1, Passo 2, Passo 3 e Passo 4.
+     * @param {string} tabKey - Identificador da aba ('passo-1' a 'passo-4').
+     */
+    function switchTab(tabKey) {
+      try {
+        const validTabs = ['passo-1', 'passo-2', 'passo-3', 'passo-4'];
+        const targetTab = validTabs.includes(tabKey) ? tabKey : 'passo-1';
+        activeTabKey = targetTab;
+
+        validTabs.forEach((key) => {
+          const panel = document.getElementById(`tab-panel-${key}`);
+          const btn = document.getElementById(`tab-btn-${key}`);
+
+          if (panel) {
+            panel.classList.toggle('hidden', key !== targetTab);
+          }
+
+          if (btn) {
+            const isSelected = key === targetTab;
+            btn.setAttribute('aria-selected', String(isSelected));
+            if (isSelected) {
+              btn.className = 'tab-btn flex-1 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow transition sm:flex-initial sm:text-sm';
+            } else {
+              btn.className = 'tab-btn flex-1 rounded-xl border border-transparent px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-white sm:flex-initial sm:text-sm';
+            }
+          }
+        });
+
+        // Atualiza o cabeçalho principal de acordo com a aba selecionada
+        const selectedStep = onboardingSteps.find((s) => s.key === targetTab);
+        if (selectedStep) {
+          const heroTitleEl = document.getElementById('hero-title');
+          const heroStepLabelEl = document.getElementById('hero-step-label');
+          const headerStepBadgeEl = document.getElementById('header-step-badge');
+
+          if (heroTitleEl) heroTitleEl.textContent = selectedStep.heroTitle;
+          if (heroStepLabelEl) heroStepLabelEl.textContent = `Etapa Atual: ${selectedStep.id} de 4`;
+          if (headerStepBadgeEl) headerStepBadgeEl.textContent = `Passo ${selectedStep.id} de 4`;
+        }
+
+        updateProgressUI();
+
+        // Rola suavemente até a barra de abas quando acionado via botões internos
+        const tabsNav = document.getElementById('tabs-nav');
+        if (tabsNav) {
+          const rect = tabsNav.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.75) {
+            tabsNav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      } catch (err) {
+        console.error('Erro ao alternar aba:', err);
+      }
+    }
+
+    /**
+     * Alterna o estado de conclusão de uma etapa específica (1 a 4).
+     * @param {number} stepId - ID da etapa.
+     */
+    function toggleStep(stepId) {
+      try {
+        const step = onboardingSteps.find((s) => s.id === stepId);
+        if (!step) return;
+
+        step.completed = !step.completed;
+        saveProgress();
+        updateProgressUI();
+
+        if (step.completed) {
+          showToast(`Passo ${step.id} (${step.title}) marcado como concluído!`);
+        } else {
+          showToast(`Passo ${step.id} (${step.title}) reaberto como pendente.`);
+        }
+      } catch (err) {
+        console.error('Erro ao atualizar etapa:', err);
+      }
+    }
+
+    /**
+     * Atualiza barra de progresso, textos informativos e aparência dos cards das 4 etapas.
+     */
+    function updateProgressUI() {
+      try {
+        const total = onboardingSteps.length;
+        const completedCount = onboardingSteps.filter((s) => s.completed).length;
+        const percent = Math.round((completedCount / total) * 100);
+
+        const counterEl = document.getElementById('progress-counter');
+        const barEl = document.getElementById('progress-bar');
+        const hintEl = document.getElementById('progress-hint');
+
+        if (counterEl) {
+          counterEl.textContent = `${completedCount} de ${total} concluídos`;
+        }
+        if (barEl) {
+          barEl.style.width = `${percent}%`;
+        }
+
+        // Define a próxima etapa pendente para exibir no texto de orientação
+        const nextPending = onboardingSteps.find((s) => !s.completed);
+        if (hintEl) {
+          if (completedCount === total) {
+            hintEl.textContent = 'Parabéns! Todas as 4 etapas da Jornada de Onboarding foram concluídas.';
+            hintEl.className = 'mt-2.5 text-xs font-semibold text-emerald-400';
+          } else if (nextPending) {
+            hintEl.textContent = `Próxima etapa pendente: ${nextPending.id} de ${total} — Passo ${nextPending.id} (${nextPending.title}).`;
+            hintEl.className = 'mt-2.5 text-xs text-slate-400';
+          }
+        }
+
+        // Atualiza o visual individual de cada card de etapa
+        onboardingSteps.forEach((step) => {
+          const card = document.getElementById(`step-card-${step.id}`);
+          const numBadge = document.getElementById(`step-num-${step.id}`);
+          const statusBadge = document.getElementById(`step-status-${step.id}`);
+          const btn = document.getElementById(`step-btn-${step.id}`);
+          const btnText = document.getElementById(`step-btn-text-${step.id}`);
+          const isCurrentTab = step.key === activeTabKey;
+
+          if (card) {
+            if (step.completed) {
+              card.className = 'group relative flex flex-col justify-between rounded-2xl border border-emerald-500/60 bg-emerald-950/20 p-4 transition-all';
+            } else if (isCurrentTab) {
+              card.className = 'group relative flex flex-col justify-between rounded-2xl border border-amber-400/60 bg-slate-900/90 p-4 transition-all';
+            } else {
+              card.className = 'group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-all';
+            }
+          }
+
+          if (numBadge) {
+            if (step.completed) {
+              numBadge.textContent = '✓';
+              numBadge.className = 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-sm font-extrabold text-slate-950';
+            } else if (isCurrentTab) {
+              numBadge.textContent = String(step.id);
+              numBadge.className = 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-sm font-extrabold text-slate-950';
+            } else {
+              numBadge.textContent = String(step.id);
+              numBadge.className = 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-sm font-bold text-amber-400 ring-1 ring-slate-700';
+            }
+          }
+
+          if (statusBadge) {
+            if (step.completed) {
+              statusBadge.textContent = 'Concluído';
+              statusBadge.className = 'rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-300';
+            } else if (isCurrentTab) {
+              statusBadge.textContent = `Etapa Atual • Passo ${step.id} de 4`;
+              statusBadge.className = 'rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300';
+            } else {
+              statusBadge.textContent = `Passo ${step.id} de 4`;
+              statusBadge.className = 'rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400';
+            }
+          }
+
+          if (btn && btnText) {
+            if (step.completed) {
+              btnText.textContent = '✓ Etapa concluída (desmarcar)';
+              btn.className = 'flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25';
+            } else {
+              btnText.textContent = 'Marcar como concluída';
+              btn.className = 'flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-slate-800';
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Erro ao renderizar progresso:', err);
+      }
+    }
+
+    /**
+     * Adiciona um novo colaborador formatado na lista do Passo 2.
+     */
+    function addTeamMember() {
+      try {
+        const nameInput = document.getElementById('team-name');
+        const emailInput = document.getElementById('team-email');
+        const roleInput = document.getElementById('team-role');
+        const output = document.getElementById('team-list-output');
+
+        if (!nameInput || !emailInput || !roleInput || !output) return;
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const role = roleInput.value.trim();
+
+        if (!name || !email || !role) {
+          showToast('Preencha Nome Completo, E-mail e Cargo antes de adicionar.');
+          return;
+        }
+
+        const existingLines = output.value
+          .split('\n')
+          .map((line) => line.trim())
+          .filter((line) => line.length > 0);
+
+        const nextIndex = existingLines.length + 1;
+        existingLines.push(`${nextIndex}. ${name} - ${email} - ${role}`);
+        output.value = existingLines.join('\n');
+
+        nameInput.value = '';
+        emailInput.value = '';
+        roleInput.value = '';
+        nameInput.focus();
+
+        showToast(`${name} adicionado à lista da equipe!`);
+      } catch (err) {
+        console.error('Erro ao adicionar membro:', err);
+        showToast('Não foi possível adicionar o colaborador.');
+      }
+    }
+
+    /**
+     * Preenche a lista com o exemplo padrão de equipe.
+     */
+    function loadExampleTeam() {
+      try {
+        const output = document.getElementById('team-list-output');
+        if (!output) return;
+
+        output.value = [
+          '1. Carlos Silva - carlos@sualoja.com.br - Vendedor',
+          '2. Maria Souza - maria@sualoja.com.br - Pré-Vendas',
+          '3. Roberto Alves - roberto@sualoja.com.br - Gerente de Vendas'
+        ].join('\n');
+
+        showToast('Exemplo carregado! Edite com os dados reais da sua equipe.');
+      } catch (err) {
+        console.error('Erro ao carregar exemplo:', err);
+      }
+    }
+
+    /**
+     * Copia o conteúdo da lista formatada para a área de transferência.
+     */
+    async function copyTeamList() {
+      try {
+        const output = document.getElementById('team-list-output');
+        if (!output) return;
+
+        const text = output.value.trim();
+        if (!text) {
+          showToast('A lista está vazia. Adicione membros ou carregue o exemplo primeiro.');
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          output.select();
+          document.execCommand('copy');
+        }
+
+        showToast('Lista copiada! Agora basta colar e enviar no WhatsApp +55 (19) 3167-1538.');
+      } catch (err) {
+        console.error('Erro ao copiar lista:', err);
+        showToast('Não foi possível copiar automaticamente. Selecione o texto e pressione Ctrl+C.');
+      }
+    }
+
+    /**
+     * Limpa a lista da equipe e os campos de entrada.
+     */
+    function clearTeamList() {
+      try {
+        const nameInput = document.getElementById('team-name');
+        const emailInput = document.getElementById('team-email');
+        const roleInput = document.getElementById('team-role');
+        const output = document.getElementById('team-list-output');
+
+        if (nameInput) nameInput.value = '';
+        if (emailInput) emailInput.value = '';
+        if (roleInput) roleInput.value = '';
+        if (output) output.value = '';
+
+        showToast('Lista da equipe limpa.');
+      } catch (err) {
+        console.error('Erro ao limpar lista:', err);
+      }
+    }
+
+    /**
+     * Exibe uma notificação toast elegante no canto inferior direito.
+     * @param {string} message - Mensagem a ser exibida.
+     */
+    function showToast(message) {
+      try {
+        const toastBox = document.getElementById('toast-box');
+        const toastMessage = document.getElementById('toast-message');
+        if (!toastBox || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toastBox.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toastBox.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+        }
+
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          toastBox.classList.remove('opacity-100', 'translate-y-0');
+        }, 3500);
+      } catch (err) {
+        console.error('Erro ao exibir toast:', err);
+      }
+    }
+
+    // Inicialização ao carregar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedProgress();
+      switchTab('passo-1');
+
+      // Permite pressionar Enter nos campos da equipe para adicionar rapidamente
+      ['team-name', 'team-email', 'team-role'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              addTeamMember();
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
